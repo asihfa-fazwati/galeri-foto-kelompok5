@@ -1,17 +1,50 @@
-# galeri_project
+# Galeri Foto — Proyek Kelompok 05 PBO (P13–P15)
 
-A new Flutter project.
+Aplikasi **Galeri Foto** berbasis Flutter yang dikembangkan secara kolaboratif menggunakan Git & GitHub untuk mata kuliah **Pemrograman Berorientasi Objek (DTI3019)**, Program Studi D4 Teknik Informatika Semester 3.
 
-## Getting Started
+- **Kelas / Kelompok:** 3B / Kelompok 05
+- **Dosen Pengampu:** M. Nishom, S.Kom., M.Kom.
+- **Tahun Akademik:** 2026/2027
+- **Repository:** https://github.com/asihfa-fazwati/galeri-foto-kelompok5
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## Anggota Kelompok & Peran
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| No | NIM | Nama | Peran | Tanggung Jawab Utama |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | 25090023 | Asihfa Fazwati | Mahasiswa A — Repo & Integrasi | Setup repo & GitHub, struktur proyek, integrasi service, halaman detail, dan `abstract class PhotoService` |
+| 2 | 25090049 | Fadlan Sandi Albasith | Mahasiswa B — Data & Halaman Galeri | Setup Supabase (tabel, RLS, Realtime, bucket), halaman galeri (grid, cari, hapus), dan `SqlitePhotoService` |
+| 3 | 25090063 | Mohamad Surya Darma Kusuma | Mahasiswa C — Form & Dokumentasi | Dokumentasi `README.md`, integrasi `photo_service.dart`, form tambah/edit foto, penyimpanan file lokal & mode aplikasi |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## Fitur Utama
+- **Lihat & Cari:** Menampilkan daftar foto secara realtime, pencarian berdasarkan judul, dan halaman detail foto.
+- **Tambah & Ubah:** Memilih foto dari galeri atau kamera, serta mengedit judul, deskripsi, atau mengganti foto.
+- **Hapus:** Menghapus baris data di database sekaligus file gambarnya di storage.
+- **Online & Lokal:** Menggunakan Supabase (Minggu 2) dan dukungan penyimpanan lokal SQLite (Minggu 3).
+
+---
+
+## Cara Setup Supabase
+
+1. Masuk ke [Supabase](https://supabase.com/) dan buat proyek baru (atau gunakan proyek Supabase tim yang disiapkan Mahasiswa B).
+2. Buka menu **SQL Editor** di dashboard Supabase.
+3. Salin seluruh isi berkas `supabase/setup.sql` dari repositori ini, lalu jalankan (*Run*) untuk membuat:
+   - Tabel `photos`
+   - Kebijakan *Row Level Security* (RLS)
+   - Fitur *Realtime* pada tabel `photos`
+   - Storage bucket `photos` (public) beserta kebijakan aksesnya
+4. Buka menu **Project Settings → API**, lalu salin **Project URL** dan **anon/public key**.
+
+> **Catatan Keamanan:** Jangan pernah membagikan atau meng-commit `service_role` key ke repositori.
+
+---
+
+## Cara Menjalankan Proyek dengan `env.json`
+
+1. **Clone repositori** dan masuk ke direktori proyek:
+   ```bash
+   git clone [https://github.com/asihfa-fazwati/galeri-foto-kelompok5.git](https://github.com/asihfa-fazwati/galeri-foto-kelompok5.git)
+   cd galeri-foto-kelompok5
