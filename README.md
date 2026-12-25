@@ -20,6 +20,7 @@ Aplikasi **Galeri Foto** berbasis Flutter yang dikembangkan secara kolaboratif m
 ---
 
 ## Fitur Utama
+
 - **Lihat & Cari:** Menampilkan daftar foto secara realtime, pencarian berdasarkan judul, dan halaman detail foto.
 - **Tambah & Ubah:** Memilih foto dari galeri atau kamera, serta mengedit judul, deskripsi, atau mengganti foto.
 - **Hapus:** Menghapus baris data di database sekaligus file gambarnya di storage.
@@ -42,9 +43,35 @@ Aplikasi **Galeri Foto** berbasis Flutter yang dikembangkan secara kolaboratif m
 
 ---
 
-## Cara Menjalankan Proyek dengan `env.json`
+## Cara Menjalankan Proyek dengan env.json
 
-1. **Clone repositori** dan masuk ke direktori proyek:
-   ```bash
-   git clone [https://github.com/asihfa-fazwati/galeri-foto-kelompok5.git](https://github.com/asihfa-fazwati/galeri-foto-kelompok5.git)
+1. Clone repository dan masuk ke folder proyek:
+   ~~~bash
+   git clone https://github.com/asihfa-fazwati/galeri-foto-kelompok5.git
    cd galeri-foto-kelompok5
+   ~~~
+
+2. Salin file `env.example.json` menjadi `env.json`:
+   ~~~bash
+   cp env.example.json env.json
+   ~~~
+   *(Di Windows PowerShell juga bisa menjalankan `Copy-Item env.example.json env.json`.)*
+
+3. Buka `env.json` dan isi dengan kredensial Supabase milik kelompok:
+   ~~~json
+   {
+     "SUPABASE_URL": "https://project-ref-kamu.supabase.co",
+     "SUPABASE_ANON_KEY": "anon-public-key-kamu"
+   }
+   ~~~
+   > **Catatan:** File `env.json` sudah terdaftar di `.gitignore` agar kredensial tidak ikut ter-push ke GitHub.
+
+4. Unduh dependensi Flutter:
+   ~~~bash
+   flutter pub get
+   ~~~
+
+5. Jalankan aplikasi dengan memuat konfigurasi dari `env.json`:
+   ~~~bash
+   flutter run --dart-define-from-file=env.json
+   ~~~

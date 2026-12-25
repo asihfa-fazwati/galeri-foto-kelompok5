@@ -76,7 +76,7 @@ class PhotoService {
   /// Mengambil daftar foto, dengan opsi pencarian berdasarkan judul.
   Future<List<Photo>> getPhotos({String? keyword}) async {
     final trimmed = keyword?.trim();
-    final List> rows;
+    final List<Map<String, dynamic>> rows;
 
     if (trimmed != null && trimmed.isNotEmpty) {
       rows = await _client
