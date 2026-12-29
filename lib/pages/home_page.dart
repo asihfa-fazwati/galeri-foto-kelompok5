@@ -26,6 +26,40 @@ class _HomePageState extends State<HomePage> {
 
   void _muatUlang() => setState(() => _stream = photoService.streamPhotos());
 
+  Future<void> _hapus(Photo photo) async {
+    final yakin = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Hapus foto?'),
+        content: Text('"${photo.title}" akan dihapus permanen.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Batal'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (yakin != true) return;
+
+    try {
+      await photoService.deletePhoto(photo);
+      if (!mounted) return; // layar mungkin sudah ditutup selama menunggu
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Foto dihapus')),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(e.toString())),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -129,14 +163,25 @@ class _HomePageState extends State<HomePage> {
                     const Center(child: Icon(Icons.broken_image)),
               ),
             ),
-            Padding(
-              padding: const EdgeInsets.all(8),
-              child: Text(
-                photo.title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.w600),
-              ),
+            Row(
+              children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8),
+                    child: Text(
+                      photo.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.delete_outline),
+                  tooltip: 'Hapus',
+                  onPressed: () => _hapus(photo),
+                ),
+              ],
             ),
           ],
         ),
