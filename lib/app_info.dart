@@ -1,2 +1,2 @@
 /// Judul aplikasi. File ini juga dipakai untuk latihan merge conflict di Minggu 2.
-const String appTitle = 'Galeri Foto Asihfa';
+const String appTitle = 'Galeri Foto Kelompok 05';
